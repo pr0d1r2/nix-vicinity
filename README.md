@@ -56,7 +56,7 @@ flowchart LR
   dev["nix develop"] --> shell["devShell default: vicinity + lefthook lint tools"]
   ci["devShell ci"] --> lint["lefthook pre-commit checks"]
   lint --> gates["nix flake check, markdownlint, yamllint, gitleaks"]
-  actions["CI nix-lefthook-ci-action"] -->|"nix build on 4 systems"| cachix2["cachix push pr0d1r2"]
+  actions["CI nix-lefthook-ci-action"] -->|"nix build per runner: x86_64-linux, aarch64-darwin, aarch64-linux"| cachix2["cachix push pr0d1r2"]
 ```
 
 ## License
