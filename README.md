@@ -37,6 +37,28 @@ trusted-substituters = https://pr0d1r2.cachix.org
 trusted-public-keys = pr0d1r2.cachix.org-1:NfWjbhgAj41byXhCKiaE+av3Vnphm1fTezHXEGsiQIM=
 ```
 
+## Architecture
+
+```mermaid
+flowchart LR
+  nixpkgs["nixpkgs input"] --> pkg["packages default"]
+  vicinity["vicinity-src input pinned v0.4.4"] --> build["vicinity.nix buildPythonPackage"]
+  build --> pkg
+  pkg -->|"nix build"| cachix["cachix pr0d1r2.cachix.org"]
+  downstream["downstream flakes (nix-model2vec, nix-semble)"] -->|"flake input with nixpkgs.follows"| pkg
+  cachix -->|pre-built binaries| downstream
+```
+
+## Development architecture
+
+```mermaid
+flowchart LR
+  dev["nix develop"] --> shell["devShell default: vicinity + lefthook lint tools"]
+  ci["devShell ci"] --> lint["lefthook pre-commit checks"]
+  lint --> gates["nix flake check, markdownlint, yamllint, gitleaks"]
+  actions["CI nix-lefthook-ci-action"] -->|"nix build on 4 systems"| cachix2["cachix push pr0d1r2"]
+```
+
 ## License
 
 MIT
