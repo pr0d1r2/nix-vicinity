@@ -17,6 +17,7 @@ jobs:
       - uses: pr0d1r2/nix-lefthook-ci-action@9fd689df8098290d9bbff25d68c8ca9cddfbcee0
         with:
           cachix-auth-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          pre-build-commands: ./check-lock-cves.sh
 
   build-darwin:
     needs: build-linux
