@@ -15,7 +15,11 @@
     };
     nix-lefthook = {
       url = "github:pr0d1r2/nix-lefthook";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        nixpkgs-lock.follows = "nixpkgs-lock";
+        set-and-setting.inputs.nixpkgs-lock.follows = "nixpkgs-lock";
+      };
     };
   };
 
